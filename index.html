@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - MUH. RAZZAN REZQY PRATAMA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-nav">
+        <nav>
+            <a href="index.html" class="active">Halaman Biodata</a>
+            <a href="grade.html">Halaman Grade</a> 
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="main-profile-card">
+
+            <div class="profile-header-background">
+                <img id="profil-foto" src="ASSETS/image.png" alt="Foto Profil" class="profile-img-framed">
+            </div>
+
+            <div class="static-biodata-detail">
+                <h2 id="data-nama-header">MUH. RAZZAN REZQY PRATAMA</h2>
+                <p>NIM: <span id="data-nim">202431185</span></p>
+                <p>Jenis Kelamin: <span id="data-jk">Laki-laki</span></p>
+                <p>Prodi: <span id="data-prodi">Teknik Informatika</span></p>
+            </div>
+            
+            <section class="form-section-card">
+                <h3>Lengkapi Identitas</h3>
+                <form id="form-profil">
+                    <div class="form-group-double"> 
+                        <div class="input-field">
+                            <label for="input-nama">Nama lengkap</label>
+                            <input type="text" id="input-nama" required value="MUH. RAZZAN REZQY PRATAMA">
+                        </div>
+                        <div class="input-field">
+                            <label for="input-nim">NIM</label>
+                            <input type="text" id="input-nim" required value="202431185">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-double">
+                        <div class="input-field">
+                            <label for="input-prodi">Program Studi</label>
+                            <input type="text" id="input-prodi" required value="Teknik Informatika">
+                        </div>
+                        <div class="input-field">
+                            <label for="input-jk">Jenis Kelamin</label>
+                            <select id="input-jk" required>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="tombol-ubah">Ubah Profil</button>
+                </form>
+            </section>
+
+        </div> <section class="topic-section-modified">
+            <h3>Informasi Singkat Tentang Saya</h3>
+            
+            <div class="topic-item">
+                <h4 class="topic-title">Hobi</h4>
+                <p>Saya suka tidur dan makan.</p>
+            </div>
+
+            <div class="topic-item">
+                <h4 class="topic-title">Keahlian</h4>
+                <p>Menguasai beberapa elemen bumi diantaranya HTML dan CSS.</p>
+            </div>
+
+            <div class="topic-item">
+                <h4 class="topic-title">Cita-cita</h4>
+                <p>Ingin menjadi Ultramen yang bisa ngoding.</p>
+            </div>
+            
+            <a href="nilai.html" class="button-grade-link">Halaman Grade</a>
+        </section>
+    </main>
+    <footer>
+        <p class="footerr"> MUH. RAZZAN REZQY PRATAMA -202431185</p>
+    </footer>
+
+    <script>
+        document.getElementById('form-profil').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const namaBaru = document.getElementById('input-nama').value;
+            const nimBaru = document.getElementById('input-nim').value;
+            const prodiBaru = document.getElementById('input-prodi').value;
+            const jkBaru = document.getElementById('input-jk').value;
+
+            
+            document.getElementById('data-nama-header').textContent = namaBaru;
+            document.getElementById('data-nim').textContent = nimBaru;
+            document.getElementById('data-prodi').textContent = prodiBaru;
+            document.getElementById('data-jk').textContent = jkBaru;
+
+            alert('Biodata berhasil diperbarui!');
+        });
+    </script>
+</body>
+</html>
+
+// Nama: Muh Razzan Rezqy Pratama
+// NIM: 202431185

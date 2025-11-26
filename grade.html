@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Grade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-nav">
+        <nav>
+            <a href="index.html">Halaman Biodata</a>
+            <a href="grade.html" class="active">Halaman Grade</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1> Hitung Nilai Mata Kuliah</h1>
+        
+        <div class="grade-calculator card-style">
+            <form id="form-nilai">
+                <label for="matkul">Pilih Mata Kuliah:</label>
+                <select id="matkul" required>
+                    <option value="pw">Pemrograman Web</option>
+                    <option value="algoritma">Algoritma & Struktur Data</option>
+                    <option value="basisdata">Basis Data</option>
+                    <option value="jaringan">Jaringan Komputer</option>
+                </select>
+
+                <label for="tugas">Nilai Tugas (Bobot 20%):</label>
+                <input type="number" id="tugas" min="0" max="100" required>
+
+                <label for="kuis">Nilai Kuis (Bobot 15%):</label>
+                <input type="number" id="kuis" min="0" max="100" required>
+
+                <label for="uts">Nilai UTS (Bobot 25%):</label>
+                <input type="number" id="uts" min="0" max="100" required>
+
+                <label for="uas">Nilai UAS (Bobot 35%):</label>
+                <input type="number" id="uas" min="0" max="100" required>
+
+                <label for="absensi">Nilai Absensi (Bobot 5%):</label>
+                <input type="number" id="absensi" min="0" max="100" required>
+
+                <button type="submit">Hitung Nilai & Grade</button>
+            </form>
+
+            <div id="hasil-perhitungan" class="result-box" style="display:none;">
+                <h2>Hasil Nilai</h2>
+                <p>Mata Kuliah: <strong id="hasil-matkul"></strong></p>
+                <p>Nilai Akhir: <strong id="hasil-akhir"></strong></p>
+                <p>Grade: <span id="hasil-grade" class="grade-label"></span></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        
+        document.getElementById('form-nilai').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const matkulElement = document.getElementById('matkul');
+            const matkulNama = matkulElement.options[matkulElement.selectedIndex].text;
+            const tugas = parseFloat(document.getElementById('tugas').value);
+            const kuis = parseFloat(document.getElementById('kuis').value);
+            const uts = parseFloat(document.getElementById('uts').value);
+            const uas = parseFloat(document.getElementById('uas').value);
+            const absensi = parseFloat(document.getElementById('absensi').value);
+            
+            if (isNaN(tugas) || isNaN(kuis) || isNaN(uts) || isNaN(uas) || isNaN(absensi)) {
+                alert("Mohon masukkan semua nilai dengan benar.");
+                return;
+            }
+
+           
+            const nilaiAkhir = (tugas * 0.20) + (kuis * 0.15) + (uts * 0.25) + (uas * 0.35) + (absensi * 0.05);
+            const nilaiAkhirDibulatkan = nilaiAkhir.toFixed(2);
+
+          
+            let grade;
+            if (nilaiAkhir > 81) {
+                grade = 'A';
+            } else if (nilaiAkhir > 70) {
+                grade = 'B';
+            } else if (nilaiAkhir > 60) {
+                grade = 'C';
+            } else {
+                grade = 'D';
+            }
+
+            
+            document.getElementById('hasil-matkul').textContent = matkulNama;
+            document.getElementById('hasil-akhir').textContent = nilaiAkhirDibulatkan;
+            document.getElementById('hasil-grade').textContent = grade;
+
+            const gradeElement = document.getElementById('hasil-grade');
+            gradeElement.className = 'grade-label grade-' + grade.toLowerCase();
+            
+            document.getElementById('hasil-perhitungan').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
+
+// Nama: Muh Razzan Rezqy Pratama
+// NIM: 202431185
